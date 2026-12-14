@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soft Stitch — Aprons Crafted for the Modern Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alab: '#FAF8F5',
+            ink: '#1C1917',
+            terra: '#C2593F',
+            sage: '#5F6F52',
+            sand: '#E6E1D6'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ============ STOREFRONT ============ -->
+  <div id="store">
+    <div class="bg-ink text-alab text-[11px] sm:text-xs text-center py-2.5 px-4 tracking-wide">
+      Free Shipping across India on orders above ₹999 &nbsp;•&nbsp; Cash on Delivery Available
+    </div>
+
+    <header class="glass sticky top-0 z-30 border-b border-sand">
+      <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+        <a href="#" class="font-serif text-2xl font-semibold tracking-tight">Soft Stitch</a>
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+          <a href="#shop" class="hover:text-terra transition">Shop</a>
+          <a href="#story" class="hover:text-terra transition">Our Story</a>
+          <a href="#bulk" class="hover:text-terra transition">Bulk Orders</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button onclick="openCart()" class="relative p-2.5 rounded-full hover:bg-sand transition"
+            aria-label="Open bag">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cc"
+              class="hidden absolute -top-0.5 -right-0.5 bg-terra text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+          <button onclick="document.getElementById('mm').classList.toggle('hidden')"
+            class="md:hidden p-2.5 rounded-full hover:bg-sand" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mm" class="hidden md:hidden border-t border-sand px-5 py-3 flex flex-col gap-3 text-sm font-medium"
+        onclick="this.classList.add('hidden')">
+        <a href="#shop">Shop</a>
+        <a href="#story">Our Story</a>
+        <a href="#bulk">Bulk Orders</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-5 pt-10 pb-16 lg:pt-16 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 order-2 lg:order-1">
+        <p class="eyebrow mb-5">Handcrafted in India</p>
+        <h1 class="font-serif text-5xl sm:text-6xl xl:text-7xl leading-[1.02] font-medium tracking-tight">
+          Crafted for the <em class="text-terra">Modern</em> Kitchen
+        </h1>
+        <p class="mt-6 text-stone-600 leading-relaxed max-w-md">
+          Premium aprons in heavy cotton, canvas and pure linen — triple-stitched, softened with every wash, and made to
+          look better the more you cook.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#shop" class="btn btn-p">Shop the Collection <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          <a href="#bulk" class="btn btn-o">Bulk &amp; Custom</a>
+        </div>
+        <div class="mt-10 flex gap-8 text-xs text-stone-500">
+          <div><b class="block text-ink text-lg font-serif">4.8★</b>Loved by home cooks</div>
+          <div><b class="block text-ink text-lg font-serif">100+</b>Wash durability</div>
+          <div><b class="block text-ink text-lg font-serif">COD</b>Pan-India</div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 order-1 lg:order-2 relative">
+        <div class="img-box aspect-[5/4] sm:aspect-[4/3] rounded-[2rem] overflow-hidden bg-sand">
+          <img src="images/" alt="Chef in a Soft Stitch apron in a bright kitchen"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none';this.parentElement.classList.add('img-broken')">
+        </div>
+        <div
+          class="glass absolute -bottom-5 left-4 sm:left-8 rounded-2xl border border-white/60 shadow-xl px-5 py-4 max-w-[230px]">
+          <p class="eyebrow !text-sage">Fabric</p>
+          <p class="font-serif text-lg leading-tight mt-1">280 GSM heavy cotton</p>
+          <p class="text-xs text-stone-500 mt-1">Pre-washed for a soft hand-feel</p>
+        </div>
+        <div
+          class="glass absolute top-5 right-4 sm:right-8 rounded-2xl border border-white/60 shadow-xl px-4 py-3 hidden sm:block">
+          <p class="eyebrow !text-sage">Detail</p>
+          <p class="text-sm font-semibold mt-1">Triple-stitched seams</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="max-w-7xl mx-auto px-5 py-16">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <p class="eyebrow mb-3">The Collection</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium">Aprons, considered.</h2>
+        </div>
+      </div>
+      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12"></div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="bg-sand/50 border-y border-sand">
+      <div class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="img-box aspect-[4/5] sm:aspect-[5/4] rounded-[2rem] overflow-hidden bg-sand">
+          <img src="images/" alt="Minimal kitchen" class="w-full h-full object-cover"
+            onerror="this.style.display='none';this.parentElement.classList.add('img-broken')">
+        </div>
+        <div>
+          <p class="eyebrow mb-4">Our Story</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight">Made slowly, for kitchens that move
+            fast.</h2>
+          <p class="mt-5 text-stone-600 leading-relaxed">
+            Soft Stitch began with a simple frustration: aprons that looked good on day one and fell apart by month
+            three. We work with small stitching units to cut, pre-wash and reinforce every piece by hand.
+          </p>
+          <div class="mt-8 grid grid-cols-3 gap-4">
+            <div class="bg-alab rounded-2xl p-4 border border-sand">
+              <i data-lucide="scissors" class="w-5 h-5 text-terra"></i>
+              <p class="font-semibold text-sm mt-3">Triple-stitched</p>
+              <p class="text-xs text-stone-500 mt-1">Stress points reinforced</p>
+            </div>
+            <div class="bg-alab rounded-2xl p-4 border border-sand">
+              <i data-lucide="waves" class="w-5 h-5 text-terra"></i>
+              <p class="font-semibold text-sm mt-3">100+ washes</p>
+              <p class="text-xs text-stone-500 mt-1">Colour-fast, shrink-tested</p>
+            </div>
+            <div class="bg-alab rounded-2xl p-4 border border-sand">
+              <i data-lucide="leaf" class="w-5 h-5 text-terra"></i>
+              <p class="font-semibold text-sm mt-3">Natural fibres</p>
+              <p class="text-xs text-stone-500 mt-1">Cotton, linen &amp; canvas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk -->
+    <section id="bulk" class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-12">
+      <div>
+        <p class="eyebrow mb-4">Cafés, Restaurants &amp; Studios</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight">Outfit your whole team.</h2>
+        <p class="mt-5 text-stone-600 leading-relaxed max-w-md">
+          Custom colours, embroidered logos and volume pricing from 20 pieces. Tell us about your space and we'll reply
+          within one working day.
+        </p>
+        <ul class="mt-8 space-y-3 text-sm">
+          <li class="flex gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-sage shrink-0"></i>Logo embroidery
+            or woven labels</li>
+          <li class="flex gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-sage shrink-0"></i>Custom colours
+            &amp; fabric choices</li>
+          <li class="flex gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-sage shrink-0"></i>GST invoice
+            &amp; tiered pricing</li>
+        </ul>
+      </div>
+      <form onsubmit="return sendInq(event)"
+        class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-[0_20px_60px_-30px_rgba(28,25,23,.25)] grid sm:grid-cols-2 gap-4">
+        <div><label class="lbl">Your name</label><input name="name" required class="inp"></div>
+        <div><label class="lbl">Business name</label><input name="biz" required class="inp"></div>
+        <div><label class="lbl">Mobile</label><input name="phone" required pattern="[6-9][0-9]{9}" maxlength="10"
+            inputmode="numeric" class="inp" placeholder="10-digit number"></div>
+        <div><label class="lbl">Approx. quantity</label><input name="qty" type="number" min="20" required class="inp"
+            placeholder="20+"></div>
+        <div class="sm:col-span-2"><label class="lbl">Tell us what you need</label><textarea name="msg" rows="3"
+            class="inp" placeholder="Colours, logo, timeline…"></textarea></div>
+        <button class="btn btn-d sm:col-span-2">Send inquiry</button>
+      </form>
+    </section>
+
+    <footer class="bg-ink text-alab/80">
+      <div class="max-w-7xl mx-auto px-5 py-14 grid sm:grid-cols-3 gap-10 text-sm">
+        <div>
+          <p class="font-serif text-2xl text-alab">Soft Stitch</p>
+          <p class="mt-3 max-w-xs text-alab/60">Premium kitchen &amp; chef aprons, handcrafted in India.</p>
+        </div>
+        <div>
+          <p class="text-alab font-semibold mb-3">Help</p>
+          <div class="flex flex-col gap-2 items-start">
+            <button onclick="policy('ship')" class="hover:text-white">Shipping &amp; Delivery</button>
+            <button onclick="policy('ret')" class="hover:text-white">Returns &amp; Exchanges</button>
+            <button onclick="policy('priv')" class="hover:text-white">Privacy Policy</button>
+            <button onclick="policy('terms')" class="hover:text-white">Terms of Sale</button>
+          </div>
+        </div>
+        <div>
+          <p class="text-alab font-semibold mb-3">Contact</p>
+          <p>hello@softstitch.in</p>
+          <p class="mt-1">Mon–Sat, 10am–6pm IST</p>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-alab/50">
+          <p>
+            © <span id="yr"></span> Soft Stitch. All rights reserved.
+            <a href="#admin" class="ml-2 hover:text-white transition-colors">Admin</a>
+          </p>
+          <p>
+            Crafted by <a href="https://atassportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-alab/70 hover:text-white hover:underline underline-offset-4 transition-colors duration-200">Aasim &bull; ATASS Solutions</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Overlays -->
+  <div id="ov" onclick="closeAll()"
+    class="fixed inset-0 z-40 bg-ink/40 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+  <aside id="drawer"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-alab shadow-2xl translate-x-full flex flex-col"></aside>
+  <div id="modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-6 pointer-events-none">
+  </div>
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-alab text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity">
+  </div>
+
+  <!-- ============ ADMIN ============ -->
+  <div id="admin" class="hidden min-h-screen bg-[#F5F3EE]"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/storefront.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
